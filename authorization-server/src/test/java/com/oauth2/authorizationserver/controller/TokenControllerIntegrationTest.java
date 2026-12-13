@@ -121,13 +121,14 @@ class TokenControllerIntegrationTest {
     @Test
     @DisplayName("GET /public-keys/{kid} returns Base64 encoded public key")
     void shouldReturnPublicKeyByKid() throws Exception {
-        // Given: an existing key ID
+        // Given: an existing key ID and its expected Base64-encoded public key
         String kid = "key-1";
+        String expectedPublicKey = keyManager.getPublicKeyAsBase64(kid);
 
-        // When & Then: fetching the public key returns 200 OK with matching kid and non-empty key payload
+        // When & Then: fetching the public key returns 200 OK with matching kid and exact key payload
         mockMvc.perform(get("/public-keys/" + kid))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.kid").value(kid))
-                .andExpect(jsonPath("$.publicKey").isNotEmpty());
+                .andExpect(jsonPath("$.publicKey").value(expectedPublicKey));
     }
 }
