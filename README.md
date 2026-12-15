@@ -109,16 +109,32 @@ From the project root directory, clean and package both modules:
 
 ### Run the Services
 
-Start both services in separate terminal windows:
+You can run both services via IntelliJ IDEA or using the terminal:
 
-#### 1. Start Authorization Server (Port 8081)
-    cd authorization-server
-    mvn spring-boot:run
+#### Option A: In IntelliJ IDEA (Recommended)
+1. Open the **Maven** tool window (`View` → `Tool Windows` → `Maven`).
+2. Select the module you want to run (`authorization-server` or `resource-server`).
+3. Click the **Execute Maven Goal** icon (the small `m` icon at the top of the Maven tool window).
+4. Enter and run:
+   ```bash
+   mvn spring-boot:run
+   ```
+5. Repeat for the other module so both services are running concurrently (`authorization-server` on port `8081` and `resource-server` on port `8082`).
 
-#### 2. Start Resource Server (Port 8082)
-    cd resource-server
-    mvn spring-boot:run
+#### Option B: Via Terminal / CLI
+Start both services in separate terminal windows from the project root:
 
+1. **Start Authorization Server (Port 8081)**
+   ```bash
+   cd authorization-server
+   mvn spring-boot:run
+   ```
+
+2. **Start Resource Server (Port 8082)**
+   ```bash
+   cd resource-server
+   mvn spring-boot:run
+   ```
 ---
 
 ## API Reference & Usage Examples
@@ -227,7 +243,19 @@ The platform is designed to handle key rotation without requiring restarts or co
 
 ## Running Tests
 
-Execute the complete test suite across all modules (including integration tests and MockMvc slice tests):
+### 1. In IntelliJ IDEA (Recommended)
+- **Run Tests via Maven Tool Window**:
+  1. Open the **Maven** tool window (View → Tool Windows → Maven).
+  2. Select the chosen module (`authorization-server` or `resource-server`) or the root aggregator project.
+  3. Expand **Lifecycle**.
+  4. Select both **clean** and **test** goals (Ctrl / Cmd + click to select both).
+  5. Click the green **Run Maven Build (▶)** icon at the top of the Maven tool window.
+- **Run from Editor**:
+  - Right-click any test class (e.g., `TokenControllerIntegrationTest` or `ResourceServerIntegrationTest`) and choose **Run**.
+  - Or click the green **Run (▶)** gutter icon directly next to any `@Test` method inside the editor window.
+
+### 2. Via Terminal / CLI
+Execute the complete test suite across all modules from the project root:
 
     mvn clean test
 
