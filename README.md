@@ -21,7 +21,6 @@ A lightweight, multi-module OAuth2 / JWT platform built with **Java 21**, **Spri
 - [Technical Stack](#technical-stack)
 - [Getting Started](#getting-started)
   - [Prerequisites](#prerequisites)
-  - [Build the Project](#build-the-project)
   - [Run the Services](#run-the-services)
 - [API Reference & Usage Examples](#api-reference--usage-examples)
   - [1. Issue Access Token](#1-issue-access-token)
@@ -101,13 +100,9 @@ The platform separates authorization and resource access into two independent Sp
 - **Java Development Kit (JDK) 21+** configured (`JAVA_HOME`)
 - **Apache Maven 3.8+** (or use the included `./mvnw` wrapper)
 
-### Build the Project
-
-From the project root directory, clean and package both modules:
-
-    mvn clean package
-
 ### Run the Services
+
+> **Note**: Start both services concurrently so you can test all the `curl` commands described below.
 
 You can run both services via IntelliJ IDEA or using the terminal:
 
