@@ -278,6 +278,7 @@ The platform is designed to handle key rotation without requiring restarts or co
 2. **Simulating Key Rotation (`key-2`)**:
    - In `KeyManager`, calling `setActiveKeyId("key-2")` transitions the active signing key.
    - Subsequent calls to `POST /token` issue JWTs signed by `key-2` with header `{"alg": "RS256", "kid": "key-2"}`.
+   - This key rotation behavior is verified by the integration test `TokenControllerIntegrationTest.shouldSupportKeyRotation()`.
 
 3. **Dynamic Resolution on Resource Server**:
    - When a client presents a token signed with `key-2`, `resource-server` identifies `kid: "key-2"`.
