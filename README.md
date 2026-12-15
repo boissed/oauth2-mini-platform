@@ -262,4 +262,4 @@ Execute the complete test suite across all modules from the project root:
 ### Key Test Suites Included:
 - **`TokenControllerIntegrationTest`**: Verifies JWT claim creation, cryptographic signature verification with RSASSAVerifier, validation constraints, and key rotation scenarios on `authorization-server`.
 - **`ResourceServerIntegrationTest`**: Verifies anonymous rejection (401), invalid bearer token handling, successful token verification, and multi-key rotation validation (`key-1` and `key-2`) on `resource-server`.
-- **`PublicKeyServiceTest` & `JwtVerificationServiceTest`**: Unit and Mockito tests covering key caching, error handling, signature mismatches, algorithm restrictions, and token expiration.
+- **`PublicKeyServiceTest` & `JwtVerificationServiceTest`**: Unit and Mockito tests covering key caching, error handling, signature mismatches, algorithm restrictions, and token expiration on `resource-server`.
