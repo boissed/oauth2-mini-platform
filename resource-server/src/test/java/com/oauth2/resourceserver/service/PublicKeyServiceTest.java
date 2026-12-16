@@ -74,6 +74,7 @@ class PublicKeyServiceTest {
 
         // when / then
         assertThatThrownBy(() -> publicKeyService.getPublicKey(blankKid))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Key ID (kid) must not be null or blank");
     }
 }
