@@ -75,6 +75,7 @@ The platform separates authorization and resource access into two independent Sp
   - `JwtVerificationService`: Validates JWS algorithm (`RS256`), extracts `kid`, delegates public key resolution to `PublicKeyService`, verifies cryptographic signature, checks validity (`exp`, `sub`), and returns a `ValidatedToken`.
   - `PublicKeyService`: Encapsulates a `ConcurrentHashMap` cache and uses Spring's `RestClient` to query `http://localhost:8081/public-keys/{kid}` on cache misses.
   - `MessageController`: Protected endpoints (`GET /hello` and `GET /message`) returning authenticated subject information via `@AuthenticationPrincipal`.
+  - `ClientConfig`: Centralizes HTTP client configuration and provides a reusable, pre-configured `RestClient` Spring bean with customized timeout and connection settings for outbound service calls.
 
 ---
 
