@@ -35,7 +35,10 @@ class ResourceServerIntegrationTest {
     void shouldReturn401WhenNoAuthorizationHeader() throws Exception {
         // given (no Authorization header present)
 
-        // when / then
+        // when / then:
+        // 1. AuthorizationFilter detects the anonymous user and throws AccessDeniedException.
+        // 2. ExceptionTranslationFilter catches it and invokes AuthenticationEntryPoint (from SecurityConfig).
+        // 3. AuthenticationEntryPoint writes HTTP 401 Unauthorized to the response.
         mockMvc.perform(get("/hello"))
                 .andExpect(status().isUnauthorized());
     }
@@ -45,7 +48,11 @@ class ResourceServerIntegrationTest {
         // given
         String invalidToken = "Bearer invalid.jwt.token";
 
-        // when / then
+        // when / then:
+        // 1. JwtAuthenticationFilter attempts verification, fails (BadCredentialsException), and clears the SecurityContext.
+        // 2. AnonymousAuthenticationFilter marks the unauthenticated request as anonymous.
+        // 3. AuthorizationFilter rejects the anonymous user and throws AccessDeniedException.
+        // 4. ExceptionTranslationFilter catches it and triggers AuthenticationEntryPoint (from SecurityConfig) to return 401.
         mockMvc.perform(get("/hello")
                         .header(HttpHeaders.AUTHORIZATION, invalidToken))
                 .andExpect(status().isUnauthorized());

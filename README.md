@@ -234,6 +234,7 @@ The platform is designed to handle key rotation without requiring restarts or co
    - When a client presents a token signed with `key-2`, `resource-server` identifies `kid: "key-2"`.
    - As `key-2` is not yet in `keyCache`, `PublicKeyService` fetches `GET http://localhost:8081/public-keys/key-2`, decodes the RSA public key, caches it, and validates the token successfully.
    - Existing tokens signed with `key-1` continue to validate against the cached `key-1` public key until expiration.
+   - This dynamic resolution behavior is verified by the integration test `ResourceServerIntegrationTest.shouldSupportKeyRotationWithNewKid()`.
 
 ---
 
